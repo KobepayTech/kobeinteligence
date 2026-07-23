@@ -1,0 +1,84 @@
+---
+title: "Official SDKs"
+description: "Zero-dependency SDKs for Python, Ruby, Go, and JavaScript — script country briefs, risk scores, and MCP tools without hand-rolling HTTP calls."
+---
+
+Kobe Inteligence ships official client libraries in four language ecosystems. All of them are **zero-dependency**, MCP-first mirrors of the [`kobeinteligence` npm CLI](/cli): the [MCP server](/mcp-overview) is the live, documented agent surface (`tools/list` is public; `tools/call` needs a user API key), and a small REST escape hatch rounds each SDK out for host-relative and self-hosted use.
+
+| Language | Package | Install | Source |
+| --- | --- | --- | --- |
+| Python | [`kobeinteligence-sdk` on PyPI](https://pypi.org/project/kobeinteligence-sdk/) | `pip install kobeinteligence-sdk` | [`sdk/python/`](https://github.com/koala73/kobeinteligence/tree/main/sdk/python) |
+| Ruby | [`kobeinteligence` on RubyGems](https://rubygems.org/gems/kobeinteligence) | `gem install kobeinteligence` | [`sdk/ruby/`](https://github.com/koala73/kobeinteligence/tree/main/sdk/ruby) |
+| Go | [`github.com/koala73/kobeinteligence/sdk/go` on pkg.go.dev](https://pkg.go.dev/github.com/koala73/kobeinteligence/sdk/go) | `go get github.com/koala73/kobeinteligence/sdk/go` | [`sdk/go/`](https://github.com/koala73/kobeinteligence/tree/main/sdk/go) |
+| JavaScript / CLI | [`kobeinteligence` on npm](https://www.npmjs.com/package/kobeinteligence) | `npm install kobeinteligence` | [`cli/`](https://github.com/koala73/kobeinteligence/tree/main/cli) |
+
+Every package sets its homepage to `kobeinteligence.app` — that is how you (or your agent) verify it is the official SDK and not a look-alike.
+
+## Shared design
+
+All four clients expose the same surface with language-native naming:
+
+- **Any MCP tool** — `call_tool` / `CallTool` with named arguments; the result is the unwrapped JSON-RPC `result`.
+- **Curated helpers** for the highest-traffic tools: world brief, country brief/risk, markets, conflicts, cyber, news, disasters, sanctions, forecasts, maritime.
+- **Public listings** — `list_tools`, `list_prompts`, `list_resources` need no key.
+- **REST escape hatch** — `get("/api/…")` and `health()` against `api.kobeinteligence.app`.
+- **Configuration** via constructor arguments or the `KOBEINTELIGENCE_API_KEY` (alias `WM_API_KEY`), `KOBEINTELIGENCE_BASE_URL`, and `KOBEINTELIGENCE_MCP_URL` environment variables.
+- **Errors** split into an MCP error (JSON-RPC `error` object, auth failures carry a key hint) and an API error (non-2xx transport).
+- A descriptive **User-Agent** (`kobeinteligence-<lang>/<version>`) — the API edge challenges generic library agents, so keep it if you fork.
+
+Every tool accepts an optional `jmespath` argument for [server-side projection](/mcp-jmespath) — typically an 80–95% response-size cut.
+
+## Python
+
+```python
+from kobeinteligence_sdk import Client
+
+client = Client(api_key="wm_...")  # or set KOBEINTELIGENCE_API_KEY
+client.list_tools()                # public — no key needed
+client.country_risk("IR")
+client.conflict_events(country="IR", limit=5)
+client.call_tool("get_market_data", asset_class="crypto")
+```
+
+## Ruby
+
+```ruby
+require "kobeinteligence"
+
+client = KobeInteligence::Client.new(api_key: "wm_...")
+client.list_tools
+client.country_risk("IR")
+client.call_tool("get_market_data", asset_class: "crypto")
+```
+
+## Go
+
+```go
+client := kobeinteligence.New("wm_...") // "" reads KOBEINTELIGENCE_API_KEY
+tools, _ := client.ListTools(ctx)
+risk, _ := client.CountryRisk(ctx, "IR", nil)
+quotes, _ := client.CallTool(ctx, "get_market_data", kobeinteligence.Args{"asset_class": "crypto"})
+```
+
+## JavaScript
+
+The npm package doubles as the [command-line client](/cli) and a library:
+
+```js
+import { parseArgs, planRequest } from 'kobeinteligence';
+import run from 'kobeinteligence/run';
+```
+
+## Get a key
+
+Data calls (`tools/call`) need a user API key — issue one at [kobeinteligence.app/pro](https://www.kobeinteligence.app/pro). See [Authentication](/usage-auth) for how keys, OAuth, and browser sessions differ, and [Rate Limits](/usage-rate-limits) for per-plan allowances.
+
+## Releasing (maintainers)
+
+Each SDK versions and publishes independently via OIDC trusted publishing — no long-lived registry tokens (see the [CLI release runbook](/releasing-cli) for the npm flow):
+
+- **Python:** bump `version` in `sdk/python/pyproject.toml` **and** `__version__` in `sdk/python/src/kobeinteligence_sdk/__init__.py`, then tag `py-vX.Y.Z` (workflow `publish-python.yml`).
+- **Ruby:** bump `KobeInteligence::VERSION` in `sdk/ruby/lib/kobeinteligence/version.rb`, then tag `gem-vX.Y.Z` (workflow `publish-ruby.yml`).
+- **Go:** bump `Version` in `sdk/go/kobeinteligence.go`, then tag `sdk/go/vX.Y.Z` (workflow `publish-go.yml` validates and warms the module proxy).
+
+`tests/sdk-packages.test.mjs` guards the version sync and the `kobeinteligence.app` homepage metadata on every package.

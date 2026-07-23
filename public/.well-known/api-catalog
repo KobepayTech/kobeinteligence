@@ -1,0 +1,130 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://kobeinteligence.app/.well-known/api-catalog",
+      "item": [
+        {
+          "href": "https://api.kobeinteligence.app/",
+          "title": "Kobe Inteligence REST API"
+        },
+        {
+          "href": "https://kobeinteligence.app/mcp",
+          "title": "Kobe Inteligence MCP server"
+        },
+        {
+          "href": "https://www.kobeinteligence.app/docs/mcp",
+          "title": "Kobe Inteligence docs MCP server (documentation search & retrieval)"
+        },
+        {
+          "href": "https://kobeinteligence.app/",
+          "title": "Kobe Inteligence agent skills"
+        }
+      ]
+    },
+    {
+      "anchor": "https://api.kobeinteligence.app/",
+      "service-desc": [
+        {
+          "href": "https://www.kobeinteligence.app/openapi.yaml",
+          "type": "application/vnd.oai.openapi"
+        },
+        {
+          "href": "https://www.kobeinteligence.app/openapi.json",
+          "type": "application/json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://www.kobeinteligence.app/docs/documentation",
+          "type": "text/html"
+        }
+      ],
+      "service-meta": [
+        {
+          "href": "https://kobeinteligence.app/pricing.md",
+          "type": "text/markdown",
+          "title": "Pricing, plans & limits (machine-readable)"
+        },
+        {
+          "href": "https://www.kobeinteligence.app/api/product-catalog",
+          "type": "application/json",
+          "title": "Live product catalog (tiers, prices, product IDs)"
+        },
+        {
+          "href": "https://www.kobeinteligence.app/docs/openapi/CommerceService.openapi.yaml",
+          "type": "application/vnd.oai.openapi",
+          "title": "Commerce/pricing endpoints OpenAPI (separate from the root bundle)"
+        },
+        {
+          "href": "https://kobeinteligence.app/support.md",
+          "type": "text/markdown",
+          "title": "Support channels & contact (machine-readable)"
+        },
+        {
+          "href": "https://kobeinteligence.app/agents.md",
+          "type": "text/markdown",
+          "title": "Agent operations guide (surfaces, auth, crawl policy)"
+        },
+        {
+          "href": "https://kobeinteligence.app/developers.md",
+          "type": "text/markdown",
+          "title": "Kobe Inteligence Developer Portal — links every developer resource by name"
+        },
+        {
+          "href": "https://kobeinteligence.app/mcp-server.md",
+          "type": "text/markdown",
+          "title": "Kobe Inteligence MCP Server — endpoint, tools, auth (machine-readable)"
+        },
+        {
+          "href": "https://kobeinteligence.app/openapi.md",
+          "type": "text/markdown",
+          "title": "Kobe Inteligence OpenAPI Specification — REST API contract (machine-readable)"
+        },
+        {
+          "href": "https://kobeinteligence.app/sdks.md",
+          "type": "text/markdown",
+          "title": "Kobe Inteligence SDKs — Python, Ruby, Go, JavaScript (machine-readable)"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://api.kobeinteligence.app/api/health?compact=1",
+          "type": "application/json"
+        }
+      ]
+    },
+    {
+      "anchor": "https://kobeinteligence.app/mcp",
+      "service-desc": [
+        {
+          "href": "https://kobeinteligence.app/.well-known/mcp/server-card.json",
+          "type": "application/json"
+        }
+      ]
+    },
+    {
+      "anchor": "https://www.kobeinteligence.app/docs/mcp",
+      "service-desc": [
+        {
+          "href": "https://www.kobeinteligence.app/.well-known/mcp/docs-server-card.json",
+          "type": "application/json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://www.kobeinteligence.app/docs/documentation",
+          "type": "text/html"
+        }
+      ]
+    },
+    {
+      "anchor": "https://kobeinteligence.app/",
+      "agent-skills-index": [
+        {
+          "href": "https://kobeinteligence.app/.well-known/agent-skills/index.json",
+          "type": "application/json"
+        }
+      ]
+    }
+  ]
+}

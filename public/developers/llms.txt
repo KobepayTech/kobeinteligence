@@ -1,0 +1,31 @@
+# Kobe Inteligence Developer Portal
+
+> Section-scoped llms.txt for the developer surface — the MCP server, REST API, SDKs, CLI, sandbox, and agent skills that expose Kobe Inteligence's real-time global-intelligence data as structured JSON. Fetch this file instead of the site-wide briefing when the task is "build against or integrate Kobe Inteligence".
+
+All developer surfaces share one auth model (API key `X-KobeInteligence-Key: wm_<40-hex>` or OAuth 2.1 `scope=mcp`) and one tool inventory. Every surface returns source-attributed structured JSON and supports server-side JMESPath projection.
+
+## Build Surfaces
+
+- [MCP server](https://kobeinteligence.app/mcp): recommended agent surface — Streamable HTTP, JSON-RPC 2.0. `tools/list`, `prompts/list`, `resources/list`, and `describe_tool` are anonymous. Server card: https://kobeinteligence.app/.well-known/mcp/server-card.json
+- [Docs MCP server](https://www.kobeinteligence.app/docs/mcp): public search-and-retrieval over the documentation — no auth. Card: https://www.kobeinteligence.app/.well-known/mcp/docs-server-card.json
+- [REST API](https://api.kobeinteligence.app): OpenAPI 3.1 contract at https://kobeinteligence.app/openapi.yaml (JSON: https://kobeinteligence.app/openapi.json) · API catalog (RFC 9727): https://kobeinteligence.app/.well-known/api-catalog
+- [CLI](https://www.npmjs.com/package/kobeinteligence): `npx kobeinteligence tools` lists every tool with no key; `npm install -g kobeinteligence` installs the command
+- [SDKs](https://kobeinteligence.app/sdks.md): Python `pip install kobeinteligence-sdk` · Ruby `gem install kobeinteligence` · Go `go get github.com/koala73/kobeinteligence/sdk/go` · JavaScript (npm `kobeinteligence`)
+- [Agent Skills](https://kobeinteligence.app/.well-known/agent-skills/index.json): installable skills manifest — `npx skills add koala73/kobeinteligence`
+
+## Test Without a Key
+
+- [Sandbox](https://www.kobeinteligence.app/sandbox/index.json): deterministic, schema-valid sample responses for representative REST operations — no auth, no quota, safe for CI. Guide: https://www.kobeinteligence.app/docs/sandbox
+- Anonymous MCP discovery: `tools/list`, `describe_tool`, `prompts/list`, and `resources/list` are quota-exempt on the live server
+- The data API is read-only — there are no destructive data operations to guard against while testing
+
+## Auth, Limits, Support
+
+- [auth.md](https://kobeinteligence.app/auth.md): agent auth walkthrough — API keys and OAuth 2.1 with dynamic client registration; issue a key at https://kobeinteligence.app/pro
+- [pricing.md](https://kobeinteligence.app/pricing.md): machine-readable plans and limits · live catalog: https://www.kobeinteligence.app/api/product-catalog
+- [support.md](https://kobeinteligence.app/support.md): support channels · status: https://status.kobeinteligence.app
+
+## Related Section Files
+
+- [Site-wide llms.txt](https://kobeinteligence.app/llms.txt) · [API section](https://kobeinteligence.app/api/llms.txt) · [Docs section](https://www.kobeinteligence.app/docs/llms.txt) · [Blog section](https://www.kobeinteligence.app/blog/llms.txt)
+- [Developer portal (human)](https://kobeinteligence.app/developers.md) · [agents.md](https://kobeinteligence.app/agents.md)

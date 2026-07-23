@@ -1,0 +1,82 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Kobe Inteligence",
+    "identifier": "did:web:kobeinteligence.app",
+    "documentationUrl": "https://kobeinteligence.app/docs/documentation"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:kobeinteligence.app:mcp:kobeinteligence",
+      "displayName": "Kobe Inteligence MCP server",
+      "type": "application/mcp-server-card+json",
+      "url": "https://kobeinteligence.app/.well-known/mcp/server-card.json",
+      "description": "Live global-intelligence MCP server: real-time markets, conflict events, aviation, maritime, energy, climate, health, displacement, supply chain, and AI-generated regional briefs.",
+      "tags": [
+        "news-and-intelligence",
+        "news",
+        "intelligence",
+        "geopolitics",
+        "global-risk",
+        "mcp"
+      ],
+      "capabilities": [
+        "get_world_brief",
+        "get_country_brief",
+        "get_country_risk",
+        "get_conflict_events",
+        "get_market_data",
+        "get_energy_intelligence",
+        "get_maritime_activity",
+        "get_chokepoint_status",
+        "get_supply_chain_data",
+        "analyze_situation",
+        "generate_forecasts"
+      ],
+      "representativeQueries": [
+        "what is happening in the Red Sea right now",
+        "country risk briefing for Egypt",
+        "global markets and conflict overview this morning",
+        "which shipping chokepoints are disrupted",
+        "forecast the impact of a Strait of Hormuz closure"
+      ],
+      "trustManifest": {
+        "identity": "did:web:kobeinteligence.app",
+        "identityType": "did"
+      }
+    },
+    {
+      "identifier": "urn:air:kobeinteligence.app:api:kobeinteligence",
+      "displayName": "Kobe Inteligence REST API",
+      "type": "application/vnd.oai.openapi+json;version=3.1",
+      "url": "https://kobeinteligence.app/openapi.json",
+      "description": "Kobe Inteligence's public REST API: 190+ documented operations across conflict, markets, energy, maritime, aviation, climate, health, and supply-chain intelligence, with API-key and OAuth access.",
+      "tags": [
+        "news-and-intelligence",
+        "api",
+        "rest",
+        "openapi"
+      ],
+      "trustManifest": {
+        "identity": "did:web:kobeinteligence.app",
+        "identityType": "did"
+      }
+    },
+    {
+      "identifier": "urn:air:kobeinteligence.app:skills:index",
+      "displayName": "Kobe Inteligence agent skills",
+      "type": "application/json",
+      "url": "https://kobeinteligence.app/.well-known/agent-skills/index.json",
+      "description": "Self-published agent skills for common Kobe Inteligence workflows (country briefings, market prep, conflict monitoring, route risk).",
+      "tags": [
+        "news-and-intelligence",
+        "agent-skills",
+        "skills"
+      ],
+      "trustManifest": {
+        "identity": "did:web:kobeinteligence.app",
+        "identityType": "did"
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "app.kobeinteligence/mcp",
+  "title": "Kobe Inteligence",
+  "description": "Live global intelligence: real-time markets, conflicts, country risk, chokepoints, energy. 39 tools.",
+  "websiteUrl": "https://www.kobeinteligence.app",
+  "repository": {
+    "url": "https://github.com/koala73/kobeinteligence",
+    "source": "github"
+  },
+  "version": "1.15.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://kobeinteligence.app/mcp"
+    }
+  ]
+}
