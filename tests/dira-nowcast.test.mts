@@ -1,7 +1,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { nowcastTarget, preferredObservation, proxyFreshness, type ProxyReading } from '@/services/dira/nowcast';
-import type { DiraTarget, NowcastProxy, Observation } from '@/services/dira/types';
+import type { DiraTarget, NowcastProxy, Observation } from '@/types/dira';
 
 const ANCHOR_DATE = '2026-01-31';
 const NOW = '2026-02-28';

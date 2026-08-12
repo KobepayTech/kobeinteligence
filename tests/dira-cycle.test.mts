@@ -9,7 +9,7 @@ import {
   runMonthlyCycle,
 } from '@/services/dira/cycle';
 import { assessTarget } from '@/services/dira/trajectory';
-import type { DiraTarget } from '@/services/dira/types';
+import type { DiraTarget } from '@/types/dira';
 
 const NOW = '2035-06-15';
 

@@ -23,7 +23,7 @@
 
 import { getOutgoingEdges, isTwinNode } from '@/config/dira/twin';
 import { assessTarget, arrivalProbability, progressFraction, yearsBetween } from '@/services/dira/trajectory';
-import type { DiraTarget, TargetStatus } from '@/services/dira/types';
+import type { DiraTarget, TargetStatus } from '@/types/dira';
 
 /** Maximum number of edges a single causal path may traverse. */
 const MAX_PATH_DEPTH = 6;

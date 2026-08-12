@@ -2,7 +2,7 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { ask, classifyIntent, matchTarget, parseInvestmentCeiling } from '@/services/dira/copilot';
 import { DIRA_TARGETS } from '@/config/dira/vision';
-import type { DiraTarget } from '@/services/dira/types';
+import type { DiraTarget } from '@/types/dira';
 
 const NOW = '2035-06-15';
 

@@ -13,7 +13,7 @@
 
 import { assessTarget, assessVision, type TrajectoryAssessment, type VisionProgress } from '@/services/dira/trajectory';
 import { detectOpportunities, type Opportunity } from '@/services/dira/opportunity';
-import type { DiraTarget } from '@/services/dira/types';
+import type { DiraTarget } from '@/types/dira';
 
 /** A stage of the monthly cycle, keyed to the day of month it runs on. */
 export interface CycleStage {

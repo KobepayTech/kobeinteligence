@@ -18,7 +18,7 @@
  */
 
 import { simulate, type ScenarioResult, type SimulationLever } from '@/services/dira/simulator';
-import type { DiraTarget } from '@/services/dira/types';
+import type { DiraTarget } from '@/types/dira';
 
 /** Default concavity. 0.6 means doubling spend buys ~1.5x the effect. */
 const DEFAULT_ALPHA = 0.6;

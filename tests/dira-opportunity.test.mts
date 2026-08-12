@@ -8,7 +8,7 @@ import {
 } from '@/services/dira/opportunity';
 import { DIRA_REGIONS } from '@/config/dira/regions';
 import { TWIN_NODES } from '@/config/dira/twin';
-import type { DiraRegion, DiraTarget } from '@/services/dira/types';
+import type { DiraRegion, DiraTarget } from '@/types/dira';
 
 const NOW = '2030-01-01';
 

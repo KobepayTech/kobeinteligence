@@ -2,7 +2,7 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { DEFAULT_BUDGET_CHANNELS, channelShock, optimiseBudget, type BudgetChannel } from '@/services/dira/budget';
 import { TWIN_NODES } from '@/config/dira/twin';
-import type { DiraTarget } from '@/services/dira/types';
+import type { DiraTarget } from '@/types/dira';
 
 const NOW = '2030-01-01';
 const TRILLION = 1_000_000_000_000;

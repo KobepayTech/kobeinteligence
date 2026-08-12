@@ -2,7 +2,7 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { compareScenarios, leverFromPhysicalUnits, propagate, simulate } from '@/services/dira/simulator';
 import { TWIN_EDGES, TWIN_NODES, getOutgoingEdges } from '@/config/dira/twin';
-import type { DiraTarget } from '@/services/dira/types';
+import type { DiraTarget } from '@/types/dira';
 
 const NOW = '2026-01-01';
 

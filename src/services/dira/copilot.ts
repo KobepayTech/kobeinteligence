@@ -20,7 +20,7 @@ import { assessTarget, assessVision } from '@/services/dira/trajectory';
 import { arrivalYearAtCurrentPace, detectRisks } from '@/services/dira/cycle';
 import { detectOpportunities, type Opportunity } from '@/services/dira/opportunity';
 import { getOutgoingEdges } from '@/config/dira/twin';
-import type { DiraTarget } from '@/services/dira/types';
+import type { DiraTarget } from '@/types/dira';
 
 export type CopilotIntent =
   | 'target-diagnosis'

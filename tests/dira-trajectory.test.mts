@@ -9,7 +9,7 @@ import {
   requiredValueAt,
   yearsBetween,
 } from '@/services/dira/trajectory';
-import type { DiraTarget, Observation } from '@/services/dira/types';
+import type { DiraTarget, Observation } from '@/types/dira';
 
 const BASELINE_DATE = '2025-12-31';
 const TARGET_DATE = '2050-12-31';

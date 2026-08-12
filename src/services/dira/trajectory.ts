@@ -13,7 +13,7 @@
  * a status, a required acceleration and a probability of arrival.
  */
 
-import type { DiraTarget, Observation, Provenance, TargetStatus } from '@/services/dira/types';
+import type { DiraTarget, Observation, Provenance, TargetStatus } from '@/types/dira';
 
 /** Mean length of a Gregorian year in milliseconds. */
 const MS_PER_YEAR = 365.2425 * 24 * 60 * 60 * 1000;

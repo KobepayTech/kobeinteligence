@@ -24,7 +24,7 @@ import type {
   DiraTarget,
   StrategicDriver,
   TransformationSector,
-} from '@/services/dira/types';
+} from '@/types/dira';
 
 /** Date the required trajectories are drawn from. */
 export const DIRA_BASELINE_DATE = '2025-12-31';

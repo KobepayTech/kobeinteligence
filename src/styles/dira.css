@@ -1,0 +1,435 @@
+/**
+ * DiraOS 2050 panel styles.
+ *
+ * Inherits World Monitor's panel chrome and theme variables; only DiraOS
+ * specifics live here. Status colours are shared across every DiraOS panel so
+ * that "off track" looks the same on the command centre as in the forecast.
+ */
+
+.dira-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 12px;
+}
+
+/* ---------------------------------------------------------------- banners */
+
+.dira-seed-banner {
+  padding: 8px 10px;
+  border: 1px solid var(--warning, #d97706);
+  border-left-width: 3px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--warning, #d97706) 12%, transparent);
+  color: var(--text-primary, #e5e7eb);
+  line-height: 1.5;
+}
+
+.dira-note {
+  padding: 6px 8px;
+  border-left: 2px solid var(--border-color, #374151);
+  color: var(--text-secondary, #9ca3af);
+  line-height: 1.5;
+}
+
+.dira-footnote {
+  color: var(--text-secondary, #9ca3af);
+  font-size: 11px;
+}
+
+.dira-citation {
+  color: var(--text-secondary, #9ca3af);
+  font-size: 10px;
+  margin-top: 2px;
+}
+
+/* --------------------------------------------------------------- headline */
+
+.dira-headline {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dira-headline-label,
+.dira-card-label {
+  color: var(--text-secondary, #9ca3af);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.dira-headline-value {
+  font-size: 28px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.dira-headline-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  color: var(--text-secondary, #9ca3af);
+}
+
+/* ------------------------------------------------------------------ cards */
+
+.dira-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+}
+
+.dira-card {
+  padding: 8px 10px;
+  border: 1px solid var(--border-color, #374151);
+  border-radius: 3px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.dira-card-value {
+  font-size: 17px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.dira-card-target,
+.dira-subvalue {
+  color: var(--text-secondary, #9ca3af);
+  font-size: 10px;
+}
+
+/* ------------------------------------------------------------- bars/gauges */
+
+.dira-bar {
+  position: relative;
+  height: 8px;
+  min-width: 90px;
+  background: var(--bg-tertiary, #1f2937);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.dira-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+}
+
+.dira-bar-ahead {
+  background: var(--success, #10b981);
+}
+
+.dira-bar-behind {
+  background: var(--warning, #f59e0b);
+}
+
+/* The marker is the point of the bar: actual is only meaningful against
+   required, so the required position is drawn on top of the fill. */
+.dira-bar-marker {
+  position: absolute;
+  top: -2px;
+  width: 2px;
+  height: 12px;
+  background: var(--text-primary, #e5e7eb);
+  transform: translateX(-1px);
+}
+
+.dira-bar-plain {
+  overflow: visible;
+}
+
+.dira-prob-bar {
+  height: 8px;
+  min-width: 80px;
+  background: var(--bg-tertiary, #1f2937);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.dira-prob-fill {
+  height: 100%;
+}
+
+.dira-prob-low {
+  background: var(--danger, #ef4444);
+}
+
+.dira-prob-mid {
+  background: var(--warning, #f59e0b);
+}
+
+.dira-prob-high {
+  background: var(--success, #10b981);
+}
+
+.dira-prob-value {
+  font-weight: 600;
+}
+
+/* ------------------------------------------------------------------ table */
+
+.dira-scroll {
+  overflow-x: auto;
+}
+
+.dira-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.dira-table th {
+  text-align: left;
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--border-color, #374151);
+  color: var(--text-secondary, #9ca3af);
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.dira-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid color-mix(in srgb, var(--border-color, #374151) 45%, transparent);
+  vertical-align: middle;
+}
+
+.dira-table-compact td,
+.dira-table-compact th {
+  padding: 3px 8px;
+}
+
+.dira-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.dira-goal-name,
+.dira-target-name {
+  font-weight: 500;
+  min-width: 150px;
+}
+
+.dira-goal-sw {
+  color: var(--text-secondary, #9ca3af);
+  font-size: 10px;
+  font-style: italic;
+}
+
+.dira-target-value {
+  font-weight: 600;
+}
+
+.dira-targets-affected {
+  color: var(--text-secondary, #9ca3af);
+  font-size: 10px;
+  max-width: 160px;
+}
+
+/* ----------------------------------------------------------- status chips */
+
+.dira-pill,
+.dira-count,
+.dira-prov {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.dira-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.dira-status-achieved {
+  background: color-mix(in srgb, var(--success, #10b981) 20%, transparent);
+  color: var(--success, #10b981);
+}
+
+.dira-status-on-track {
+  background: color-mix(in srgb, var(--success, #10b981) 16%, transparent);
+  color: var(--success, #10b981);
+}
+
+.dira-status-at-risk {
+  background: color-mix(in srgb, var(--warning, #f59e0b) 18%, transparent);
+  color: var(--warning, #f59e0b);
+}
+
+.dira-status-off-track {
+  background: color-mix(in srgb, var(--danger, #ef4444) 18%, transparent);
+  color: var(--danger, #ef4444);
+}
+
+.dira-status-no-data {
+  background: color-mix(in srgb, var(--text-secondary, #9ca3af) 16%, transparent);
+  color: var(--text-secondary, #9ca3af);
+}
+
+/* Provenance must be visually distinct from status: a modelled number that
+   looks official is the failure mode this whole system guards against. */
+.dira-prov {
+  margin-left: 5px;
+  border: 1px solid transparent;
+}
+
+.dira-prov-measured {
+  border-color: color-mix(in srgb, var(--success, #10b981) 45%, transparent);
+  color: var(--success, #10b981);
+}
+
+.dira-prov-modelled {
+  border-color: color-mix(in srgb, var(--warning, #f59e0b) 55%, transparent);
+  color: var(--warning, #f59e0b);
+}
+
+/* ---------------------------------------------------------------- deltas */
+
+.dira-delta-up {
+  color: var(--success, #10b981);
+}
+
+.dira-delta-down {
+  color: var(--danger, #ef4444);
+}
+
+.dira-delta-flat {
+  color: var(--text-secondary, #9ca3af);
+}
+
+/* ---------------------------------------------------------- opportunities */
+
+.dira-opp-score {
+  width: 44px;
+}
+
+.dira-score-badge {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 2px solid var(--accent, #3b82f6);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.dira-criteria {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(46px, 1fr));
+  gap: 4px;
+  min-width: 240px;
+}
+
+.dira-criterion-label {
+  font-size: 9px;
+  color: var(--text-secondary, #9ca3af);
+  margin-bottom: 2px;
+  white-space: nowrap;
+}
+
+.dira-criterion-bar {
+  height: 4px;
+  background: var(--bg-tertiary, #1f2937);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.dira-criterion-fill {
+  height: 100%;
+  background: var(--accent, #3b82f6);
+}
+
+/* -------------------------------------------------------------- scenarios */
+
+.dira-scenarios {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dira-scenario {
+  border: 1px solid var(--border-color, #374151);
+  border-radius: 3px;
+  padding: 8px 10px;
+}
+
+.dira-scenario-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.dira-scenario-name {
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.dira-scenario-score {
+  text-align: right;
+}
+
+.dira-scenario-score-value {
+  font-size: 18px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.dira-scenario-score-label {
+  font-size: 9px;
+  color: var(--text-secondary, #9ca3af);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* The causal chain is the answer to "why", so it reads as data, not chrome. */
+.dira-path {
+  font-size: 10px;
+  color: var(--text-secondary, #9ca3af);
+  padding: 4px 0 6px;
+  font-family: var(--font-mono, ui-monospace, monospace);
+}
+
+/* ----------------------------------------------------------------- budget */
+
+.dira-budget-head {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+}
+
+/* ------------------------------------------------------------------ risks */
+
+.dira-risks {
+  border: 1px solid var(--danger, #ef4444);
+  border-left-width: 3px;
+  border-radius: 3px;
+  padding: 8px 10px;
+}
+
+.dira-risks-title {
+  font-weight: 600;
+  color: var(--danger, #ef4444);
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+
+.dira-risks ul {
+  margin: 0;
+  padding-left: 16px;
+  line-height: 1.6;
+}

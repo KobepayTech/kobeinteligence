@@ -12,7 +12,7 @@
  * DiraOS figure is quoted outside the system.
  */
 
-import type { Provenance } from '@/services/dira/types';
+import type { Provenance } from '@/types/dira';
 
 export interface NationalLevels {
   population: number;

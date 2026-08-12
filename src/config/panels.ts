@@ -97,6 +97,16 @@ const FULL_PANELS: Record<string, PanelConfig> = {
   'consumer-prices': { name: 'Consumer Prices', enabled: false, priority: 2 },
   'grocery-basket': { name: 'Grocery Index', enabled: false, priority: 2 },
   'bigmac': { name: 'Big Mac Index', enabled: false, priority: 2 },
+
+  // DiraOS 2050 — Tanzania national development execution surface.
+  // Disabled by default: this is a national OS rather than global situational
+  // awareness, so operators opt in from panel settings.
+  'dira-command-centre': { name: 'Tanzania 2050 — Command Centre', enabled: false, priority: 90 },
+  'dira-targets': { name: 'Dira 2050 — Goals & KPIs', enabled: false, priority: 90 },
+  'dira-forecast': { name: 'Dira 2050 — Will We Reach 2050?', enabled: false, priority: 90 },
+  'dira-opportunities': { name: 'Dira 2050 — Investment Opportunities', enabled: false, priority: 90 },
+  'dira-simulator': { name: 'Dira 2050 — Simulator', enabled: false, priority: 90 },
+  'dira-budget': { name: 'Dira 2050 — Budget Simulator', enabled: false, priority: 90 },
   // Distinct from the `forex` key, which is an RSS news feed, not a rate
   // surface. Opt-in per #6199; being per-variant, it can go default-on in
   // FINANCE_PANELS later without changing any other variant.

@@ -23,7 +23,7 @@ import { NATIONAL_LEVELS, formalJobsCount, usdToTzs } from '@/config/dira/baseli
 import { DIRA_REGIONS } from '@/config/dira/regions';
 import { assessTarget } from '@/services/dira/trajectory';
 import { propagate } from '@/services/dira/simulator';
-import type { DiraRegion, DiraTarget } from '@/services/dira/types';
+import type { DiraRegion, DiraTarget } from '@/types/dira';
 
 /** Horizon over which an opportunity's impact is assessed. */
 const OPPORTUNITY_HORIZON_YEARS = 10;

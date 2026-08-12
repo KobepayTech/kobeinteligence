@@ -2388,6 +2388,28 @@ export class PanelLayoutManager implements AppModule {
     this.lazyPanel('bigmac', () =>
       this.importPanel('bigmac', () => import('@/components/BigMacPanel'), 'BigMacPanel', (BigMacPanel) => new BigMacPanel()),
     );
+
+    // DiraOS 2050 — Tanzania national development execution surface. Opt-in:
+    // these render a national OS, not global situational awareness, so they
+    // ship disabled by default and are enabled from panel settings.
+    this.lazyPanel('dira-command-centre', () =>
+      this.importPanel('dira-command-centre', () => import('@/components/DiraCommandCentrePanel'), 'DiraCommandCentrePanel', (DiraCommandCentrePanel) => new DiraCommandCentrePanel()),
+    );
+    this.lazyPanel('dira-targets', () =>
+      this.importPanel('dira-targets', () => import('@/components/DiraTargetsPanel'), 'DiraTargetsPanel', (DiraTargetsPanel) => new DiraTargetsPanel()),
+    );
+    this.lazyPanel('dira-forecast', () =>
+      this.importPanel('dira-forecast', () => import('@/components/DiraForecastPanel'), 'DiraForecastPanel', (DiraForecastPanel) => new DiraForecastPanel()),
+    );
+    this.lazyPanel('dira-opportunities', () =>
+      this.importPanel('dira-opportunities', () => import('@/components/DiraOpportunityPanel'), 'DiraOpportunityPanel', (DiraOpportunityPanel) => new DiraOpportunityPanel()),
+    );
+    this.lazyPanel('dira-simulator', () =>
+      this.importPanel('dira-simulator', () => import('@/components/DiraSimulatorPanel'), 'DiraSimulatorPanel', (DiraSimulatorPanel) => new DiraSimulatorPanel()),
+    );
+    this.lazyPanel('dira-budget', () =>
+      this.importPanel('dira-budget', () => import('@/components/DiraBudgetPanel'), 'DiraBudgetPanel', (DiraBudgetPanel) => new DiraBudgetPanel()),
+    );
     this.lazyPanel('fx', () =>
       this.importPanel('fx', () => import('@/components/FxPanel'), 'FxPanel', (FxPanel) => new FxPanel()),
     );

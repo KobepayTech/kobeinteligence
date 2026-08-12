@@ -15,7 +15,7 @@
  * pressure by local severity to decide where an intervention pays most.
  */
 
-import type { DiraRegion } from '@/services/dira/types';
+import type { DiraRegion } from '@/types/dira';
 
 export const DIRA_REGIONS: DiraRegion[] = [
   {

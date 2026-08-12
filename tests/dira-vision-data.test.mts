@@ -11,7 +11,7 @@ import {
   getTargetsForGoal,
 } from '@/config/dira/vision';
 import { TWIN_NODES } from '@/config/dira/twin';
-import { MEASURED_PROVENANCES } from '@/services/dira/types';
+import { MEASURED_PROVENANCES } from '@/types/dira';
 
 describe('Dira 2050 targets', () => {
   it('encodes every quantified target from the Vision', () => {

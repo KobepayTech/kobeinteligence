@@ -23,7 +23,7 @@
  */
 
 import { DIRA_SECTORS } from '@/config/dira/vision';
-import type { TwinEdge, TwinNode } from '@/services/dira/types';
+import type { TwinEdge, TwinNode } from '@/types/dira';
 
 export const TWIN_NODES: TwinNode[] = [
   // Strategic drivers

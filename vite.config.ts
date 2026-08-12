@@ -56,6 +56,7 @@ const PANEL_CHUNK_NAMES = [
   'panels-economy',
   'panels-intel',
   'panels-risk',
+  'panels-dira',
 ] as const;
 type PanelChunkName = typeof PANEL_CHUNK_NAMES[number];
 const PANEL_SUPPORT_CHUNK_NAMES = ['panel-support'] as const;
@@ -167,6 +168,14 @@ const PANEL_CLUSTER: Record<string, PanelChunkName> = {
   ThreatTimeline: 'panels-risk',
   TechHubs: 'panels-risk', TechReadiness: 'panels-risk',
   WorldClock: 'panels-risk',
+
+  // DiraOS 2050 — Tanzania national development execution surface. Its own
+  // cluster: these panels are disabled by default and share no code with the
+  // global situational-awareness panels, so they should never be pulled in
+  // alongside them.
+  DiraCommandCentre: 'panels-dira', DiraTargets: 'panels-dira',
+  DiraForecast: 'panels-dira', DiraOpportunity: 'panels-dira',
+  DiraSimulator: 'panels-dira', DiraBudget: 'panels-dira',
 };
 
 const PANEL_SUPPORT_CLUSTER: Record<string, PanelSupportChunkName> = {

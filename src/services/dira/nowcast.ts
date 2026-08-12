@@ -13,7 +13,7 @@
  * with a confidence score and the list of proxies that produced it.
  */
 
-import type { DiraTarget, NowcastProxy, Observation } from '@/services/dira/types';
+import type { DiraTarget, NowcastProxy, Observation } from '@/types/dira';
 
 /** Days after which an official anchor has decayed to its floor weight. */
 const ANCHOR_DECAY_DAYS = 730;
