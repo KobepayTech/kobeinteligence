@@ -261,7 +261,8 @@
     "panelCatCommodityEcon": "Экономика и торговля",
     "panelCatHappyNews": "Хорошие новости",
     "panelCatHappyPlanet": "Планета и благотворительность",
-    "embed": "Встроить"
+    "embed": "Встроить",
+    "panelCatDira": "Dira 2050"
   },
   "panels": {
     "liveNews": "Новости в реальном времени",

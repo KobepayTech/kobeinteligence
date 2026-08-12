@@ -214,6 +214,14 @@ export function variantSwitcherHref(
 // constructor and this map, removing the duplication entirely (see #4490).
 export const DEFERRED_PANEL_NATURAL_FOOTPRINTS: Readonly<Record<string, DeferredPanelShellFootprint>> = {
   cii: { rowSpan: 2 },
+  // DiraOS 2050 — all six render wide tables, so their shells must reserve the
+  // same footprint to avoid layout shift when the deferred panel mounts.
+  'dira-command-centre': { className: 'panel-wide' },
+  'dira-targets': { className: 'panel-wide' },
+  'dira-forecast': { className: 'panel-wide' },
+  'dira-opportunities': { className: 'panel-wide' },
+  'dira-simulator': { className: 'panel-wide' },
+  'dira-budget': { className: 'panel-wide' },
   'chat-analyst': { rowSpan: 2 },
   'china-corridors': { rowSpan: 2, className: 'panel-wide' },
   'china-activity-nowcast': { rowSpan: 2, className: 'panel-wide' },

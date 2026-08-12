@@ -1,3 +1,21 @@
+# DiraOS 2050 — on World Monitor
+
+> **This repository is World Monitor plus DiraOS 2050**, a national development
+> execution system for Tanzania's Vision 2050 (*Dira ya Taifa ya Maendeleo
+> 2050*). DiraOS tracks whether Tanzania is moving fast enough to reach its 2050
+> targets, turns the gaps into scored investment opportunities, and simulates
+> what closing them would do.
+>
+> **→ [DIRAOS.md](DIRAOS.md)** for the architecture, engines and data status.
+>
+> DiraOS panels ship disabled by default and are enabled from panel settings.
+> All DiraOS baselines are currently labelled seed estimates, not statistics.
+>
+> The World Monitor documentation below describes the platform DiraOS is built
+> on, unchanged.
+
+---
+
 # World Monitor
 
 [简体中文](README.zh-CN.md) | [日本語](README.ja-JP.md)

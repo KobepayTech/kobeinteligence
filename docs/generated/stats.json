@@ -16,10 +16,10 @@
     "energy": 18
   },
   "variantCount": 6,
-  "componentTopLevelTsFiles": 183,
-  "serviceTopLevelEntries": 230,
+  "componentTopLevelTsFiles": 189,
+  "serviceTopLevelEntries": 231,
   "apiEndpointEntries": 91,
-  "panelClasses": 108,
+  "panelClasses": 114,
   "protoFiles": 295,
   "protoServices": 36,
   "protoDomainFolders": 37,

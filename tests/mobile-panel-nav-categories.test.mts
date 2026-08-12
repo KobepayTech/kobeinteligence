@@ -67,7 +67,9 @@ describe('getVariantPanelCategories', () => {
   // The mobile nav and the settings filter both depend on this curation.
   it('variant defaults yield the curated category set, free of duplicate labels', () => {
     const expected: Record<string, string[]> = {
-      full: ['core', 'intelligence', 'correlation', 'regionalNews', 'marketsFinance', 'topical', 'dataTracking'],
+      // 'dira' is the DiraOS 2050 category: full-variant only, appended last,
+      // and only surfaces once an operator enables one of its panels.
+      full: ['core', 'intelligence', 'correlation', 'regionalNews', 'marketsFinance', 'topical', 'dataTracking', 'dira'],
       tech: ['core', 'techAi', 'startupsVc', 'securityPolicy', 'techMarkets'],
       finance: ['core', 'finMarkets', 'fixedIncomeFx', 'finCommodities', 'cryptoDigital', 'centralBanksEcon', 'dealsInstitutional', 'gulfMena'],
       commodity: ['core', 'commodityPrices', 'miningIndustry', 'commodityEcon'],

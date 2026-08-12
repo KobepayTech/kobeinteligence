@@ -8,7 +8,13 @@ const APP_SOURCE = 'src/App.ts';
 const EN_LOCALE = 'src/locales/en.json';
 const EN_SHELL_LOCALE = 'src/locales/en.shell.json';
 const COMPONENTS_DIR = 'src/components';
-const SHELL_BUDGET_BYTES = 50 * 1024;
+// First-paint English shell budget. Raised from 50KB when the DiraOS 2050
+// panel category was added (`header.panelCatDira`, 39 bytes): the whole
+// `header` subtree is required in the shell, so a new panel category cannot
+// avoid growing it. The budget exists to make that growth a deliberate
+// decision, not to freeze the shell — keep it tight and raise it only for a
+// real feature.
+const SHELL_BUDGET_BYTES = 51 * 1024;
 
 function tsFilesUnder(dir) {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {

@@ -1491,6 +1491,17 @@ export const PANEL_CATEGORY_MAP: Record<string, { labelKey: string; panelKeys: s
     variants: ['full', 'energy'],
   },
 
+  // DiraOS 2050 — Tanzania national development execution surface. Its own
+  // category rather than folded into intelligence or economy: these panels
+  // describe one country's development plan, not global conditions. Declared
+  // last so that enabling DiraOS appends a category instead of displacing the
+  // variant's own, and every panel in it ships disabled by default.
+  dira: {
+    labelKey: 'header.panelCatDira',
+    panelKeys: ['dira-command-centre', 'dira-targets', 'dira-forecast', 'dira-opportunities', 'dira-simulator', 'dira-budget'],
+    variants: ['full'],
+  },
+
   // Tech variant
   techAi: {
     labelKey: 'header.panelCatTechAi',

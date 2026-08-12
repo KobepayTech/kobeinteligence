@@ -189,6 +189,15 @@ export const COMMANDS: Command[] = [
   { id: 'panel:consumer-prices@world', keywords: ['inflation', 'global inflation', 'inflation by country', 'country inflation', 'inflation ranking', 'world inflation', 'imf inflation', 'highest inflation', 'cpi by country'], label: 'Panel: Global Inflation (by country)', icon: '\u{1F4C8}', category: 'panels' },
   { id: 'panel:grocery-basket', keywords: ['grocery', 'grocery basket', 'grocery index', 'food prices', 'supermarket'], label: 'Panel: Grocery Index', icon: '\u{1F96C}', category: 'panels' },
   { id: 'panel:bigmac', keywords: ['bigmac', 'big mac', 'big mac index', 'purchasing power parity', 'ppp'], label: 'Panel: Big Mac Index', icon: '\u{1F354}', category: 'panels' },
+  // DiraOS 2050 — Tanzania national development execution surface. Keywords
+  // cover both the English and Kiswahili framings, since operators will search
+  // for "dira" as readily as for "Tanzania 2050".
+  { id: 'panel:dira-command-centre', keywords: ['dira', 'dira 2050', 'tanzania', 'tanzania 2050', 'vision 2050', 'national command centre', 'diraos'], label: 'Panel: Tanzania 2050 Command Centre', icon: '\u{1F1F9}\u{1F1FF}', category: 'panels' },
+  { id: 'panel:dira-targets', keywords: ['dira targets', 'dira kpis', 'vision targets', 'tanzania targets', 'national goals', 'dira 2050 goals'], label: 'Panel: Dira 2050 Goals & KPIs', icon: '\u{1F3AF}', category: 'panels' },
+  { id: 'panel:dira-forecast', keywords: ['dira forecast', 'will we reach 2050', 'tanzania forecast', 'vision probability', '2050 probability'], label: 'Panel: Will We Reach 2050?', icon: '\u{1F52E}', category: 'panels' },
+  { id: 'panel:dira-opportunities', keywords: ['dira opportunities', 'tanzania investment', 'investment opportunities', 'development gaps', 'tanzania opportunities'], label: 'Panel: Dira 2050 Investment Opportunities', icon: '\u{1F4B0}', category: 'panels' },
+  { id: 'panel:dira-simulator', keywords: ['dira simulator', 'tanzania simulation', 'scenario simulation', 'what if tanzania', 'national digital twin'], label: 'Panel: Dira 2050 Simulator', icon: '\u{1F9EA}', category: 'panels' },
+  { id: 'panel:dira-budget', keywords: ['dira budget', 'budget simulator', 'tanzania budget', 'budget allocation', 'national budget optimiser'], label: 'Panel: Dira 2050 Budget Simulator', icon: '\u{1F4B5}', category: 'panels' },
   // Deliberately shares NO keyword with `panel:forex` (:240), which opens the
   // currency NEWS feed under the same 'fx'/'currencies'/'exchange rates' terms.
   // Duplicating those would put two same-icon entries side by side in CMD+K
