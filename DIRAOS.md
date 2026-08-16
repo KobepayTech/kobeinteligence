@@ -70,6 +70,14 @@ and any screen resting on placeholders shows a seed-data banner.
    │nowcast  │                 │          │                │ budget     │
    └────┬────┘                 └─────┬────┘                └──────┬─────┘
         │                            │                            │
+        │                            │                            ▼
+        │                            │                    ┌────────────┐
+        │                            │                    │  REHEARSE  │
+        │                            │                    │            │
+        │                            │                    │ behaviour  │
+        │                            │                    │ ← MiroFish │
+        │                            │                    └──────┬─────┘
+        │                            │                            │
         └────────────────────────────┼────────────────────────────┘
                                      ▼
                     ┌─────────────────────────────────┐
@@ -188,6 +196,51 @@ objective it lands at or near the optimum, it is fast enough for an interactive
 UI, and — unlike a black-box optimiser — every chunk placed can be explained to
 a finance ministry.
 
+### REHEARSE — `behaviour.ts`, `rehearsal.ts`, `mirofish-client.ts`
+
+The twin has a blind spot, and it is not a small one: it says what an
+intervention does *if it lands*. It has no representation of whether it lands
+at all. Farmers may not switch crops. Citizens may not use the digital channel.
+A policy can be economically optimal in the twin and fail entirely on adoption.
+
+So DiraOS vendors [MiroFish](mirofish/VENDORED.md) — an agent-based social
+simulation engine (AGPL-3.0, powered by CAMEL-AI's OASIS). A plan is rehearsed
+against a population of LLM agents with personalities and memory, and their
+response becomes a **realisation coefficient** that modulates the planned lever.
+
+```
+DiraOS twin      →  what the intervention does, if it lands as planned
+MiroFish agents  →  whether it lands as planned
+```
+
+**Why it is a delta model.** The obvious coupling — multiply the lever by the
+adoption rate — is wrong. The twin's elasticities are empirical priors that
+*already* embed a typical adoption response, so multiplying again counts it
+twice and makes every intervention look weaker than the evidence says. Instead
+the model measures deviation from the adoption already assumed: a population
+adopting at the reference rate returns exactly 1.0 and changes nothing. Only
+unusual enthusiasm or unusual resistance moves a plan.
+
+Three further properties matter:
+
+- **Salience gates the signal.** A population that barely engaged has not told
+  you much, so their response barely moves the plan.
+- **Confidence damps the adjustment.** Small panels, short runs and split
+  opinion pull the coefficient back toward 1.0. An uncertain signal must not
+  swing a decision.
+- **A missing rehearsal is never a negative one.** Unrehearsed levers pass
+  through untouched, and a deployment without MiroFish behaves exactly as it
+  did before.
+
+`rehearsal.ts` runs each scenario twice — as planned and as expected to be
+received — and ranks options by **delivered** impact rather than planned
+impact. The interesting output is `rankingChanges()`: the plans that look best
+on the twin alone but are not what the population will actually deliver.
+
+MiroFish is **optional**. It is a Python service reached over HTTP; nothing in
+`src/` imports from the vendored tree, so upstream updates cannot break the
+TypeScript build.
+
 ### Operating layer — `cycle.ts`, `copilot.ts`
 
 **Cycle** runs the monthly national loop: collect, validate, nowcast,
@@ -225,6 +278,7 @@ surface, not global situational awareness. Enable them in panel settings.
 | Investment Opportunities | Gaps converted into scored, sized propositions |
 | Simulator | Preset scenarios and their effect on the targets |
 | Budget Simulator | Optimised allocation versus an even split |
+| Behavioural Rehearsal | How much of each plan the population will actually deliver |
 
 ---
 
@@ -270,7 +324,7 @@ placeholders. In rough priority order:
 
 ```bash
 npm ci                                   # install
-npx tsx --test tests/dira-*.test.mts     # 169 DiraOS tests
+npx tsx --test tests/dira-*.test.mts     # 231 DiraOS tests
 npm run typecheck                        # tsc --noEmit, strict
 npm run lint:boundaries                  # layering rules
 npm run lint:safe-html                   # XSS gate
@@ -281,6 +335,7 @@ npx vite build                           # bundle
 
 ```
 src/types/dira.ts              Domain types (types layer — config may import it)
+src/types/dira-behaviour.ts    Behavioural-layer types
 src/config/dira/
   vision.ts                    Goals, targets, strategic drivers, sectors
   twin.ts                      The national digital twin
@@ -290,11 +345,13 @@ src/services/dira/
   trajectory.ts nowcast.ts     TRACK
   opportunity.ts               THINK
   simulator.ts budget.ts       SIMULATE
+  behaviour.ts rehearsal.ts   REHEARSE (+ mirofish-client.ts, rehearsal-store.ts)
   cycle.ts copilot.ts store.ts Operating layer
 src/components/Dira*Panel.ts   Screens
 src/components/dira/format.ts  Shared formatting
 src/styles/dira.css            Panel styles
 tests/dira-*.test.mts          Engine tests
+mirofish/                      Vendored agent simulator (see VENDORED.md)
 ```
 
 ### Possible next steps

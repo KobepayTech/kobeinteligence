@@ -103,6 +103,10 @@ const CLIENT_ENV_ALLOWLIST = new Set([
   'VITE_FOLLOW_COUNTRIES_ENABLED',
   'VITE_HORMUZ_CRISIS_START_DATE',
   'VITE_MAP_INTERACTION_MODE',
+  // Base URL of the optional local MiroFish agent-simulation service. Not a
+  // secret: a localhost default that operators may repoint at their own
+  // deployment.
+  'VITE_MIROFISH_BASE_URL',
   'VITE_OPENSKY_RELAY_URL',
   'VITE_PMTILES_URL',
   'VITE_PMTILES_URL_PUBLIC',

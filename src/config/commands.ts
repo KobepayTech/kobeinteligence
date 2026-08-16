@@ -198,6 +198,7 @@ export const COMMANDS: Command[] = [
   { id: 'panel:dira-opportunities', keywords: ['dira opportunities', 'tanzania investment', 'investment opportunities', 'development gaps', 'tanzania opportunities'], label: 'Panel: Dira 2050 Investment Opportunities', icon: '\u{1F4B0}', category: 'panels' },
   { id: 'panel:dira-simulator', keywords: ['dira simulator', 'tanzania simulation', 'scenario simulation', 'what if tanzania', 'national digital twin'], label: 'Panel: Dira 2050 Simulator', icon: '\u{1F9EA}', category: 'panels' },
   { id: 'panel:dira-budget', keywords: ['dira budget', 'budget simulator', 'tanzania budget', 'budget allocation', 'national budget optimiser'], label: 'Panel: Dira 2050 Budget Simulator', icon: '\u{1F4B5}', category: 'panels' },
+  { id: 'panel:dira-behaviour', keywords: ['behavioural rehearsal', 'behavioral rehearsal', 'adoption risk', 'agent simulation', 'mirofish', 'public response', 'policy rehearsal'], label: 'Panel: Dira 2050 Behavioural Rehearsal', icon: '\u{1F3AD}', category: 'panels' },
   // Deliberately shares NO keyword with `panel:forex` (:240), which opens the
   // currency NEWS feed under the same 'fx'/'currencies'/'exchange rates' terms.
   // Duplicating those would put two same-icon entries side by side in CMD+K

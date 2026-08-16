@@ -75,6 +75,7 @@ export * from './DiraForecastPanel';
 export * from './DiraOpportunityPanel';
 export * from './DiraSimulatorPanel';
 export * from './DiraBudgetPanel';
+export * from './DiraBehaviourPanel';
 export * from './FuelPricesPanel';
 export * from './FaoFoodPriceIndexPanel';
 export * from './WorldClockPanel';

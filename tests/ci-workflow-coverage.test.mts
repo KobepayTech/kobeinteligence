@@ -299,10 +299,24 @@ function collectPackageLockfiles(): string[] {
     .sort();
 }
 
+/**
+ * Vendored third-party trees. Their Dockerfiles are kept byte-identical to
+ * upstream so their changes stay pullable, which means we cannot pin their base
+ * images without forking them. None is built by our CI or shipped in our
+ * images, so the digest guard does not apply — but their lockfiles are still
+ * audited by security-audit.yml.
+ */
+const VENDORED_PREFIXES = ['mirofish/'];
+
+function isVendored(file: string): boolean {
+  return VENDORED_PREFIXES.some((prefix) => file.startsWith(prefix));
+}
+
 function collectDockerfiles(): string[] {
   return execFileSync('git', ['ls-files', '*Dockerfile*'], { cwd: root, encoding: 'utf8' })
     .split('\n')
     .filter((file) => /(^|\/)Dockerfile(\.|$)/.test(file))
+    .filter((file) => !isVendored(file))
     .sort();
 }
 

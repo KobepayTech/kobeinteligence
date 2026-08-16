@@ -107,6 +107,7 @@ const FULL_PANELS: Record<string, PanelConfig> = {
   'dira-opportunities': { name: 'Dira 2050 — Investment Opportunities', enabled: false, priority: 90 },
   'dira-simulator': { name: 'Dira 2050 — Simulator', enabled: false, priority: 90 },
   'dira-budget': { name: 'Dira 2050 — Budget Simulator', enabled: false, priority: 90 },
+  'dira-behaviour': { name: 'Dira 2050 — Behavioural Rehearsal', enabled: false, priority: 90 },
   // Distinct from the `forex` key, which is an RSS news feed, not a rate
   // surface. Opt-in per #6199; being per-variant, it can go default-on in
   // FINANCE_PANELS later without changing any other variant.
@@ -1498,7 +1499,7 @@ export const PANEL_CATEGORY_MAP: Record<string, { labelKey: string; panelKeys: s
   // variant's own, and every panel in it ships disabled by default.
   dira: {
     labelKey: 'header.panelCatDira',
-    panelKeys: ['dira-command-centre', 'dira-targets', 'dira-forecast', 'dira-opportunities', 'dira-simulator', 'dira-budget'],
+    panelKeys: ['dira-command-centre', 'dira-targets', 'dira-forecast', 'dira-opportunities', 'dira-simulator', 'dira-budget', 'dira-behaviour'],
     variants: ['full'],
   },
 

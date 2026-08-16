@@ -60,6 +60,12 @@ export const EXCLUDED_PREFIXES = [
   'public/pro/',
   'scripts/data/',
   'scripts/node_modules/',
+  // Vendored third-party service (666ghj/MiroFish, AGPL-3.0). Kept byte-for-byte
+  // identical to upstream so its changes stay pullable, so we cannot fix any
+  // finding here without forking it. Nothing under mirofish/ is imported by
+  // src/ or compiled into any browser bundle — DiraOS reaches the service over
+  // HTTP — so excluding it adds no unscanned surface to anything we ship.
+  'mirofish/',
 ];
 
 // Locale data needs ZWNJ (U+200C) and ZWJ (U+200D) — they are *required* for

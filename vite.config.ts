@@ -176,6 +176,7 @@ const PANEL_CLUSTER: Record<string, PanelChunkName> = {
   DiraCommandCentre: 'panels-dira', DiraTargets: 'panels-dira',
   DiraForecast: 'panels-dira', DiraOpportunity: 'panels-dira',
   DiraSimulator: 'panels-dira', DiraBudget: 'panels-dira',
+  DiraBehaviour: 'panels-dira',
 };
 
 const PANEL_SUPPORT_CLUSTER: Record<string, PanelSupportChunkName> = {

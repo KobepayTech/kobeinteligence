@@ -52,6 +52,7 @@ describe('unicode safety scan scope', () => {
       'public/pro/',
       'scripts/data/',
       'scripts/node_modules/',
+      'mirofish/',
     ]);
   });
 
@@ -183,8 +184,11 @@ describe('unicode safety real tree', () => {
 
     assert.ok(localeDirs.length >= 2, 'expected to find the app and pro-test locale directories');
     for (const dir of localeDirs) {
+      // Excluded prefixes are matched as prefixes, exactly as the scanner
+      // matches them: a vendored tree excluded at its root covers the locale
+      // directories inside it.
       assert.ok(
-        LOCALE_DATA_PREFIXES.includes(dir) || EXCLUDED_PREFIXES.includes(dir),
+        LOCALE_DATA_PREFIXES.includes(dir) || EXCLUDED_PREFIXES.some((prefix) => dir.startsWith(prefix)),
         dir + ' holds locale data but gets no joiner allowance — pre-commit will reject valid ZWNJ/ZWJ translations',
       );
     }

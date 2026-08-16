@@ -222,6 +222,7 @@ export const DEFERRED_PANEL_NATURAL_FOOTPRINTS: Readonly<Record<string, Deferred
   'dira-opportunities': { className: 'panel-wide' },
   'dira-simulator': { className: 'panel-wide' },
   'dira-budget': { className: 'panel-wide' },
+  'dira-behaviour': { className: 'panel-wide' },
   'chat-analyst': { rowSpan: 2 },
   'china-corridors': { rowSpan: 2, className: 'panel-wide' },
   'china-activity-nowcast': { rowSpan: 2, className: 'panel-wide' },
@@ -2417,6 +2418,9 @@ export class PanelLayoutManager implements AppModule {
     );
     this.lazyPanel('dira-budget', () =>
       this.importPanel('dira-budget', () => import('@/components/DiraBudgetPanel'), 'DiraBudgetPanel', (DiraBudgetPanel) => new DiraBudgetPanel()),
+    );
+    this.lazyPanel('dira-behaviour', () =>
+      this.importPanel('dira-behaviour', () => import('@/components/DiraBehaviourPanel'), 'DiraBehaviourPanel', (DiraBehaviourPanel) => new DiraBehaviourPanel()),
     );
     this.lazyPanel('fx', () =>
       this.importPanel('fx', () => import('@/components/FxPanel'), 'FxPanel', (FxPanel) => new FxPanel()),
