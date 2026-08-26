@@ -241,6 +241,99 @@ MiroFish is **optional**. It is a Python service reached over HTTP; nothing in
 `src/` imports from the vendored tree, so upstream updates cannot break the
 TypeScript build.
 
+### MOBILISE — `market-gap.ts`, `opportunity-book.ts`, `connectors.ts`
+
+DiraOS has two equal sides. Everything above asks whether institutions are
+delivering Dira 2050. This side asks what Tanzanian businesses could build,
+produce, supply and export in order to get there — which is closer to what the
+Vision calls for, since it treats private delivery as central to
+implementation rather than incidental to it.
+
+**The identity.** For any product, apparent domestic demand is an accounting
+identity:
+
+```
+demand = domestic production + imports − exports ± inventory change
+```
+
+From it fall three opportunities, which overlap and so cannot simply be added:
+import substitution, export headroom, and public demand already budgeted but
+not yet awarded. The engine nets the overlap — public buyers are part of
+domestic demand, so the procurement gap is only additive to the extent it is
+not already inside the substitutable imports.
+
+**The distinction that makes it honest.** The naive version of this engine
+reads every import as a missed opportunity, and tells a country importing jet
+engines that it has a jet-engine industry waiting to be built. That is worse
+than useless: it sends capital at things the country cannot competitively
+make.
+
+So no import becomes an opportunity until it passes a feasibility screen —
+local inputs, technology accessibility, existing skills, achievable scale.
+Below the floor the substitutable share is **zero**, not a smaller number, and
+the market is reported as *not viable* however large the import bill. A
+moderately feasible product is partly substitutable rather than wholly.
+
+Opportunities are then scored on the Vision's own prioritisation framework —
+jobs, exports, GDP, inter-sector linkages, value addition — with the
+market-facing criteria measured from the gap and only the Dira criteria
+supplied by judgement. Every score returns its per-criterion contributions,
+because a ranking a ministry cannot interrogate is one it will not act on.
+
+**Books.** Each ministry, region and sector gets an opportunity book. Regional
+books scale the national gap by population *and* by whether the region has an
+existing base in the sector — the same opportunity is genuinely worth
+different amounts in different places.
+
+**Lifecycle.** Every opportunity carries a stage from `negotiated` through
+`financed`, `planned`, `upcoming`, `open`, `awarded` to `implementing`. The
+commercially valuable window is the pre-tender one, which is why the lifecycle
+is modelled at all rather than only listing open tenders.
+
+**Connectors.** `connectors.ts` declares the sources — NeST (OCDS), UN
+Comtrade, FAOSTAT, NBS supply/use tables, IATI, World Bank procurement — as
+data, with normalisers that convert each native format into common records.
+The normalisers are pure and tested; **no connector is live**, and
+`connectorReadiness()` reports that honestly so a gap built on zero sources
+cannot look like one built on six.
+
+`classification.ts` is the least glamorous file here and one of the most
+important: without an HS↔CPC↔ISIC↔UNSPSC↔CPV crosswalk, a tender for HDPE
+pipes, the import line for HDPE pipes and the factory that could make them are
+three unrelated rows in three unrelated systems.
+
+### The execution structure — `institutions.ts`, `regions.ts`
+
+A KPI dashboard tells you a target is off track. It cannot tell you *whose*
+target it is or *where* it is failing. Two axes fix that:
+
+```
+DIRA 2050 → Goal → Target/KPI
+                     │
+           ┌─────────┴─────────┐
+      Institution           Region
+           │                   │
+      Dept/Agency          District/LGA
+           │                   │
+           └─────────┬─────────┘
+                  Project
+                     │
+               Monthly result
+```
+
+- **Government axis** — the Government Portal reports 325 MDAs. That census is
+  recorded by category, and `censusCoverage()` reports how much of it DiraOS
+  has actually loaded, so a register covering a fraction of the state cannot
+  be mistaken for a complete one. Responsibility links are many-to-many with
+  roles (lead, implementer, contributor, data provider, oversight): a solar
+  irrigation programme is led by Agriculture, contributed to by Energy and
+  Water, implemented by regional government. Forcing one owner per target is
+  what makes accountability frameworks unusable.
+- **Geographic axis** — 31 regions, 26 Mainland and 5 Zanzibar, following the
+  NBS/OCGS statistical structure rather than the Portal's Mainland-only
+  administrative listing, because that is the structure the Dira indicators
+  are measured on.
+
 ### Operating layer — `cycle.ts`, `copilot.ts`
 
 **Cycle** runs the monthly national loop: collect, validate, nowcast,
@@ -279,6 +372,7 @@ surface, not global situational awareness. Enable them in panel settings.
 | Simulator | Preset scenarios and their effect on the targets |
 | Budget Simulator | Optimised allocation versus an even split |
 | Behavioural Rehearsal | How much of each plan the population will actually deliver |
+| Opportunity & Demand | What Tanzania needs, who supplies it, and what the gap is worth |
 
 ---
 
@@ -303,7 +397,11 @@ placeholders. In rough priority order:
    calibration task: replacing structural priors with coefficients estimated on
    Tanzanian time series. Until then, treat simulation output as a *ranking of
    interventions*, not as forecasts.
-7. **Budget conversion rates** — `src/services/dira/budget.ts`. How much
+7. **Data connectors** — `src/services/dira/connectors.ts`. In order of value:
+   NeST first (the only source of budgeted-but-unawarded domestic demand), then
+   UN Comtrade (import substitution needs trade lines), then FAOSTAT, NBS,
+   IATI and World Bank procurement.
+8. **Budget conversion rates** — `src/services/dira/budget.ts`. How much
    physical capacity a shilling buys. The weakest assumption in the system;
    replace with unit costs from real project appraisals.
 
@@ -324,7 +422,7 @@ placeholders. In rough priority order:
 
 ```bash
 npm ci                                   # install
-npx tsx --test tests/dira-*.test.mts     # 231 DiraOS tests
+npx tsx --test tests/dira-*.test.mts     # 352 DiraOS tests
 npm run typecheck                        # tsc --noEmit, strict
 npm run lint:boundaries                  # layering rules
 npm run lint:safe-html                   # XSS gate
@@ -336,16 +434,22 @@ npx vite build                           # bundle
 ```
 src/types/dira.ts              Domain types (types layer — config may import it)
 src/types/dira-behaviour.ts    Behavioural-layer types
+src/types/dira-structure.ts    Institution, region and lifecycle types
+src/types/dira-market.ts       Market data shapes
 src/config/dira/
   vision.ts                    Goals, targets, strategic drivers, sectors
   twin.ts                      The national digital twin
   regions.ts                   28 regions with constraints and strengths
   baseline-levels.ts           National constants for unit conversion
+  institutions.ts              325-MDA census and responsibility links
+  classification.ts            HS/CPC/ISIC/UNSPSC/CPV crosswalk
+  product-markets.ts           Seed markets (placeholders, clearly labelled)
 src/services/dira/
   trajectory.ts nowcast.ts     TRACK
   opportunity.ts               THINK
   simulator.ts budget.ts       SIMULATE
   behaviour.ts rehearsal.ts   REHEARSE (+ mirofish-client.ts, rehearsal-store.ts)
+  market-gap.ts               MOBILISE (+ opportunity-book.ts, connectors.ts)
   cycle.ts copilot.ts store.ts Operating layer
 src/components/Dira*Panel.ts   Screens
 src/components/dira/format.ts  Shared formatting

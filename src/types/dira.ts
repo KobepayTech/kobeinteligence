@@ -165,6 +165,11 @@ export interface DiraRegion {
   id: string;
   name: string;
   zone: string;
+  /**
+   * Which union the region belongs to. Mainland and Zanzibar publish separate
+   * statistics (NBS and OCGS), so aggregation has to know the difference.
+   */
+  jurisdiction: RegionJurisdiction;
   lat: number;
   lon: number;
   /** Sectors with an existing base in the region. */
@@ -178,6 +183,9 @@ export interface DiraRegion {
   populationM: number;
   populationProvenance: Provenance;
 }
+
+/** Which union a region belongs to. */
+export type RegionJurisdiction = 'mainland' | 'zanzibar';
 
 /**
  * A directed edge in the national digital twin: a change in `from` propagates

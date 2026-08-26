@@ -433,3 +433,22 @@
   padding-left: 16px;
   line-height: 1.6;
 }
+
+/* ------------------------------------------------- opportunity lifecycle */
+
+/* Stage colour carries meaning: a business can still act on the early
+   stages, can act now on open, and has missed the window once awarded. */
+.dira-stage-early {
+  background: color-mix(in srgb, var(--accent, #3b82f6) 18%, transparent);
+  color: var(--accent, #3b82f6);
+}
+
+.dira-stage-open {
+  background: color-mix(in srgb, var(--success, #10b981) 18%, transparent);
+  color: var(--success, #10b981);
+}
+
+.dira-stage-closed {
+  background: color-mix(in srgb, var(--text-secondary, #9ca3af) 16%, transparent);
+  color: var(--text-secondary, #9ca3af);
+}
